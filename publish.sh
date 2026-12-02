@@ -186,7 +186,11 @@ mkdir -p "$TMP_DIR"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 count=${#SIZES[@]}
-filter="[0:v]split=$count"
+# Give the source a pixel aspect ratio when it has none, so scale can keep the
+# display aspect identical across renditions. Rounding the width to an even
+# number changes the pixel ratio slightly (1596x1254 -> 1374x1080), and the DASH
+# muxer refuses an adaptation set whose renditions disagree on aspect ratio.
+filter="[0:v]setsar='if(gt(sar,0),sar,1)',split=$count"
 for (( i = 0; i < count; i++ )); do filter+="[s$i]"; done
 for (( i = 0; i < count; i++ )); do
   s="${SIZES[$i]}"
