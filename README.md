@@ -21,5 +21,6 @@ To run the script, simply run `./publish.sh PATH_TO_VIDEO`.
 Optional settings include:
 - `--no-upload` which transcodes the video only, and does not upload it.
 - `--name URL_SLUG` which lets you choose the URL slug yourself.
+- `--force` which replaces a video that already exists in the bucket.
 
 If you want to run it from any folder, symlink it onto your PATH with `ln -s "$PWD/publish.sh" /usr/local/bin/dash-video-upload` (you may need `sudo`, according to Claude, on newer Macs you may need to create the folder first with `sudo mkdir -p /usr/local/bin`).
